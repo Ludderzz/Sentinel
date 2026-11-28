@@ -1,4 +1,5 @@
 import { Suspense, useEffect } from 'react'
+import { Analytics } from '@vercel/analytics/react'
 import Scene from './Scene'
 import { About, Arms, Compare, Demo, Hero, Method, Problem, Waitlist, Why } from './Sections'
 import { LABELS, SECTIONS, TEAMS, goTo, say, useStore } from './store'
@@ -43,6 +44,7 @@ export default function App() {
   const low = useStore((s) => s.lowGfx)
   return (
     <>
+      <Analytics />
       <Suspense fallback={null}>
         <Scene />
       </Suspense>
