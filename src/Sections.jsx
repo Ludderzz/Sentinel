@@ -255,7 +255,7 @@ export function Waitlist() {
   const submit = (e) => {
     e.preventDefault()
     const url = import.meta.env.VITE_WAITLIST_URL
-    if (!url) return setMsg('Signup is not connected yet. Set VITE_WAITLIST_URL.')
+    if (!url) return setMsg('We are working to bring you a real time Demo Til then our waitlist is closed.')
     fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: e.target.email.value }) })
       .then((r) => { if (!r.ok) throw 0; setMsg('You are on the list.') })
       .catch(() => setMsg('Could not sign you up. Try again.'))
@@ -268,8 +268,9 @@ export function Waitlist() {
           {[['False positives at 20 vs 150 ms ping', 'to be measured'], ['Inference latency per player', 'to be measured'], ['Catch rate vs randomised clickers', 'to be measured'], ['Server ticks blocked', '0, by design']].map(([a, b]) => <tr key={a}><td>{a}</td><td>{b}</td></tr>)}
         </tbody></table>
         <form onSubmit={submit}>
-          <input name="email" type="email" required placeholder="you@server.net" aria-label="Email address" />
-          <button className="btn">Join the waitlist</button>
+          <input name="email" type="email" required placeholder="you@server.net" aria-label="Email address" disabled />
+          <h3> We are working to bring you a real time Demo Til then our waitlist is closed</h3>
+          <button className="btn" >Join the waitlist</button>
         </form>
         <p role="status" className="msg">{msg}</p>
         <small>Sentinel is an independent project, not affiliated with Hypixel, Mojang or Microsoft.</small>
