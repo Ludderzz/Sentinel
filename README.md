@@ -11,6 +11,8 @@
 
 ## Overview
 
+**This is for our website this is info on the project!**
+
 **Sentinel** is an asynchronous, server/proxy-side behavioral biometrics engine designed to spot subtle, human-mimicking automation ("closet" or "ghost" cheats) from raw network packet telemetry without requiring client-side mods or paid external LLM APIs.
 
 Traditional rule-based engines rely on static math thresholds (reach caps, CPS limits, or rigid heuristic checks) that modern humanized scripts bypass through controlled timing jitter, smooth aim curves, and low-variance offsets. **Sentinel** serializes combat packet streams into compact structural tokens and scores behavioral sequences using a locally trained, INT8-quantized micro-transformer exported to **ONNX Runtime** for zero-API-cost, low-latency inference.
