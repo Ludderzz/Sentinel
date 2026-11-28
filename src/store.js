@@ -1,7 +1,17 @@
 import { create } from 'zustand'
 
 export const SECTIONS = ['fight', 'problem', 'why', 'demo', 'arms', 'method', 'compare', 'about', 'waitlist']
-export const LABELS = ['The fight', 'Problem', 'Why it works', 'Demo', 'Arms race', 'Method', 'Comparison', 'About', 'Waitlist']
+export const LABELS = [
+  'The fight',
+  'Problem',
+  'Why it works',
+  'Demo',
+  'Arms race',
+  'Method',
+  'Comparison',
+  'About',
+  'Waitlist',
+]
 
 export const useStore = create((set) => ({
   mode: 0,
@@ -14,7 +24,11 @@ export const useStore = create((set) => ({
   beds: [true, true, true, true],
   setMode: (mode) => set({ mode, score: 0.03, verdict: 'clean' }),
   setRead: (score, verdict) =>
-    set((s) => ({ score, verdict, flags: verdict === 'flagged' && s.verdict !== 'flagged' ? s.flags + 1 : s.flags })),
+    set((s) => ({
+      score,
+      verdict,
+      flags: verdict === 'flagged' && s.verdict !== 'flagged' ? s.flags + 1 : s.flags,
+    })),
 }))
 
 /** Scroll drives a damped `stage` (0..7). The camera reads it and so do the sections, which never scroll. */
@@ -22,7 +36,10 @@ export const scroll = { stage: 0, target: 0 }
 let els = null
 
 export const goTo = (i) =>
-  window.scrollTo({ top: (i / (SECTIONS.length - 1)) * (document.documentElement.scrollHeight - innerHeight), behavior: 'smooth' })
+  window.scrollTo({
+    top: (i / (SECTIONS.length - 1)) * (document.documentElement.scrollHeight - innerHeight),
+    behavior: 'smooth',
+  })
 
 /** Called once per rendered frame from the camera rig. */
 export function tick(dt) {
@@ -46,6 +63,11 @@ export function tick(dt) {
   if (a !== useStore.getState().active) useStore.setState({ active: a })
 }
 
-export const TEAMS = [['#e0453a', -1, -1, 'Red'], ['#3f7bff', 1, -1, 'Blue'], ['#3fb25a', 1, 1, 'Green'], ['#f2c230', -1, 1, 'Yellow']]
+export const TEAMS = [
+  ['#e0453a', -1, -1, 'Red'],
+  ['#3f7bff', 1, -1, 'Blue'],
+  ['#3fb25a', 1, 1, 'Green'],
+  ['#f2c230', -1, 1, 'Yellow'],
+]
 export const say = (text, color = '#f6ede3') =>
   useStore.setState((s) => ({ feed: [...s.feed.slice(-3), { id: Math.random(), text, color }] }))
