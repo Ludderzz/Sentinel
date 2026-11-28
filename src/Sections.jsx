@@ -254,7 +254,7 @@ export function Waitlist() {
   const [msg, setMsg] = useState('')
   const submit = (e) => {
     e.preventDefault()
-    const url = import.meta.env.VITE_WAITLIST_URL
+    const url = import.meta.env.NICE_TRY
     if (!url) return setMsg('We are working to bring you a real time Demo Til then our waitlist is closed.')
     fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: e.target.email.value }) })
       .then((r) => { if (!r.ok) throw 0; setMsg('You are on the list.') })
