@@ -25,7 +25,10 @@ export function makeSim(mode) {
   return function step() {
     if (Math.random() < 0.2) ctx = ctx === 'neutral' ? (Math.random() < 0.5 ? 'combo' : 'trade') : 'neutral'
     const p = ctx !== 'neutral'
-    const dt = Math.max(30, Math.round(mode === 1 ? 71 + n() * 3 : mode === 4 ? 90 + n() * 26 : (p ? 66 : 104) + n() * 20))
+    const dt = Math.max(
+      30,
+      Math.round(mode === 1 ? 71 + n() * 3 : mode === 4 ? 90 + n() * 26 : (p ? 66 : 104) + n() * 20),
+    )
     const dx = mode === 2 ? 2.4 + n() * 0.3 : n() * 3.5
     const dy = mode === 2 ? -0.8 + n() * 0.1 : n() * 2
     const rc = mode === 3 ? 3.04 + Math.random() * 0.02 : 2.4 + Math.random() * 0.55
@@ -54,7 +57,13 @@ export function makeSim(mode) {
       id: ++count,
       ping: mode === 1 ? 36 : 20 + ((Math.random() * 60) | 0),
       tokens: [`+${dt}ms`, `${dx.toFixed(1)},${dy.toFixed(1)}`, `${rc.toFixed(2)}b`, ctx],
-      why, score, verdict, bins, s1, s2, av,
+      why,
+      score,
+      verdict,
+      bins,
+      s1,
+      s2,
+      av,
     }
   }
 }
